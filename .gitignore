@@ -1,0 +1,61 @@
+# AWS credentials and configuration
+.aws/
+credentials
+credentials.json
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_rsa
+id_ed25519
+
+# Kubernetes credentials
+.kube/
+kubeconfig
+kubeconfig-*
+
+# Docker credentials
+.docker/
+
+# GitHub CLI credentials
+hosts.yml
+
+# Claude Code local configuration
+.claude/
+.claude.json
+CLAUDE.local.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+# AWS SAM
+.aws-sam/
+
+# IDE
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp

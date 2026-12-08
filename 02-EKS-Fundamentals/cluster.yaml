@@ -1,0 +1,62 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: eks-class
+  region: us-west-2
+  version: "1.35"
+
+  tags:
+    Project: EKS2-Demos
+    Environment: Classroom
+    ManagedBy: eksctl
+
+availabilityZones:
+  - us-west-2a
+  - us-west-2b
+
+iam:
+  withOIDC: true
+
+accessConfig:
+  authenticationMode: API_AND_CONFIG_MAP
+
+vpc:
+  nat:
+    gateway: Single
+
+managedNodeGroups:
+  - name: classroom-ng
+    instanceType: t3.large
+
+    desiredCapacity: 2
+    minSize: 1
+    maxSize: 5
+
+    volumeSize: 30
+    volumeType: gp3
+
+    amiFamily: AmazonLinux2023
+
+    privateNetworking: true
+    disableIMDSv1: true
+    disablePodIMDS: true
+
+    labels:
+      workload: classroom
+
+addons:
+  - name: vpc-cni
+  - name: coredns
+  - name: kube-proxy
+  - name: eks-pod-identity-agent
+  - name: metrics-server
+
+cloudWatch:
+  clusterLogging:
+    enableTypes:
+      - api
+      - audit
+      - authenticator
+      - controllerManager
+      - scheduler

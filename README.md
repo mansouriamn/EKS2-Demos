@@ -42,3 +42,9 @@ Demonstrations will be added throughout the course.
 ## Instructor
 
 Amin Mansouri
+
+## Available Hands-On Demonstrations
+
+- [Module 00 - Pre-Class Environment Setup](00-Pre-Class-Setup/README.md)
+- [Module 01 - Container Development and Amazon ECR](01-Containers-and-ECR/README.md)
+- [Module 02 - Amazon EKS Fundamentals](02-EKS-Fundamentals/README.md)
